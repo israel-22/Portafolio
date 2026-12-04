@@ -1076,3 +1076,143 @@ transform-origin: center 13px;
      1px  1px 0 #6e6969,
      0 0 1px var(--arcade-phosphor-soft);
 }
+
+
+
+/* =========================================
+   ROBCO ARCADE - PHYSICAL BUTTON FEEDBACK
+========================================= */
+
+/* Transición mecánica para todos los botones */
+
+.robco-console__dpad button,
+.robco-console__action-buttons button,
+.robco-console__system-buttons button {
+  cursor: pointer;
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    filter 80ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cruceta: efecto de hundimiento */
+
+.robco-console__dpad button:active,
+.robco-console__dpad button.is-pressed {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 5px #17130f,
+    0 0 2px var(--arcade-phosphor);
+  filter: brightness(1.3);
+}
+
+/* Botones W A S D: efecto de baquelita */
+
+.robco-console__action-buttons button:active,
+.robco-console__action-buttons button.is-pressed {
+  transform: translateY(4px) scale(0.96);
+  box-shadow:
+    inset 2px 3px 5px #59452e,
+    0 1px 1px #24110e;
+  filter: brightness(1.25);
+}
+
+/* SELECT y START: botones mecánicos */
+
+.robco-console__system-buttons button:active,
+.robco-console__system-buttons button.is-pressed {
+  transform: rotate(-8deg) translateY(3px);
+  box-shadow:
+    inset 0 3px 5px #211815,
+    0 1px 1px #000;
+  filter: brightness(1.2);
+}
+
+/* Evitar selección accidental del texto */
+
+.robco-console__dpad button,
+.robco-console__action-buttons button,
+.robco-console__system-buttons button {
+  user-select: none;
+}
+
+
+/* =========================================
+   ROBCO ARCADE — PHYSICAL BUTTON FEEDBACK
+========================================= */
+
+/* Transición y comportamiento general */
+.robco-console__dpad button,
+.robco-console__action-buttons button,
+.robco-console__system-buttons button {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease,
+    color 0.15s ease;
+}
+
+/* CRUCETA */
+.robco-console__dpad button:hover {
+  color: var(--arcade-phosphor);
+  box-shadow:
+    0 0 8px var(--arcade-phosphor),
+    inset 0 0 5px var(--arcade-phosphor-soft);
+}
+
+.robco-console__dpad button:active,
+.robco-console__dpad button.is-pressed {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 3px 5px #17130f,
+    0 0 9px var(--arcade-phosphor);
+  filter: brightness(1.3);
+}
+
+/* BOTONES A / W / S / D */
+.robco-console__action-buttons button:hover {
+  border-color: var(--arcade-phosphor);
+  box-shadow:
+    0 0 8px var(--arcade-phosphor-soft),
+    inset 0 0 6px var(--arcade-phosphor-soft);
+}
+
+.robco-console__action-buttons button:active,
+.robco-console__action-buttons button.is-pressed {
+  transform: translateY(4px) scale(0.96);
+  box-shadow:
+    inset 2px 3px 6px #59452e,
+    0 1px 1px #24110e,
+    0 0 8px var(--arcade-phosphor-soft);
+  filter: brightness(1.25);
+}
+
+/* SELECT / START */
+.robco-console__system-buttons button:hover {
+  border-color: var(--arcade-phosphor);
+  box-shadow: 0 0 9px var(--arcade-phosphor-soft);
+  color: var(--arcade-phosphor);
+}
+
+.robco-console__system-buttons button:active,
+.robco-console__system-buttons button.is-pressed {
+  transform: rotate(-8deg) translateY(3px);
+  box-shadow:
+    inset 0 3px 5px #211815,
+    0 1px 1px #000,
+    0 0 8px var(--arcade-phosphor-soft);
+  filter: brightness(1.2);
+}
+
+/* Foco visible con teclado */
+.robco-console__dpad button:focus-visible,
+.robco-console__action-buttons button:focus-visible,
+.robco-console__system-buttons button:focus-visible {
+  outline: 2px solid var(--arcade-phosphor);
+  outline-offset: 3px;
+}

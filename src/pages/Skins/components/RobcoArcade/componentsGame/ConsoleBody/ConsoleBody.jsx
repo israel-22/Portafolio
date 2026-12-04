@@ -74,8 +74,13 @@ export default function ConsoleBody() {
 
   const [isGameActive, setIsGameActive] = useState(false);
 
-  const { pressControl, releaseControl, releaseAllControls } =
-    useGameControls();
+  const {
+  pressControl,
+  releaseControl,
+  releaseAllControls,
+  getPressedControls,
+  activeControls,
+} = useGameControls();
 
   const [selectedGame, setSelectedGame] = useState("doom");
 
@@ -162,6 +167,8 @@ export default function ConsoleBody() {
             selectedGame={selectedGame}
             onSelect={setSelectedGame}
             onStart={handleStart}
+            isGameActive={isGameActive}
+            getPressedControls={getPressedControls}
           />
           <span className="robco-console__screen-label">NUKA DISPLAY</span>
         </div>
@@ -170,6 +177,7 @@ export default function ConsoleBody() {
           <div className="robco-console__dpad">
             <button
               type="button"
+              className={activeControls.includes("up") ? "is-pressed" : ""}
               aria-label="Arriba"
               onClick={() => {
                 if (!isGameActive) moveGameSelection(-1);
@@ -186,6 +194,7 @@ export default function ConsoleBody() {
 
             <button
               type="button"
+              className={activeControls.includes("left") ? "is-pressed" : ""}
               aria-label="Izquierda"
               onPointerDown={() => {
                 if (isGameActive) pressControl("left");
@@ -199,6 +208,7 @@ export default function ConsoleBody() {
 
             <button
               type="button"
+              className={activeControls.includes("right") ? "is-pressed" : ""}
               aria-label="Derecha"
               onPointerDown={() => {
                 if (isGameActive) pressControl("right");
@@ -212,6 +222,7 @@ export default function ConsoleBody() {
 
             <button
               type="button"
+              className={activeControls.includes("down") ? "is-pressed" : ""}
               aria-label="Abajo"
               onClick={() => {
                 if (!isGameActive) moveGameSelection(1);
@@ -230,19 +241,82 @@ export default function ConsoleBody() {
           </div>
 
           <div className="robco-console__action-buttons">
-            <button aria-label="Botón A" onClick={handleStart}>
+            <button
+              type="button"
+              className={activeControls.includes("action2") ? "is-pressed" : ""}
+              aria-label="Botón A"
+              onClick={() => {
+                if (!isGameActive) handleStart();
+              }}
+              onPointerDown={() => {
+                if (isGameActive) pressControl("action2");
+              }}
+              onPointerUp={() => releaseControl("action2")}
+              onPointerLeave={() => releaseControl("action2")}
+              onPointerCancel={() => releaseControl("action2")}
+            >
               A
             </button>
-            <button aria-label="Botón W">W</button>
-            <button aria-label="Botón S">S</button>
-            <button aria-label="Botón D">D</button>
+
+            <button
+              type="button"
+              className={activeControls.includes("action1") ? "is-pressed" : ""}
+              aria-label="Botón W"
+              onPointerDown={() => {
+                if (isGameActive) pressControl("action1");
+              }}
+              onPointerUp={() => releaseControl("action1")}
+              onPointerLeave={() => releaseControl("action1")}
+              onPointerCancel={() => releaseControl("action1")}
+            >
+              W
+            </button>
+
+            <button
+              type="button"
+              className={activeControls.includes("action3") ? "is-pressed" : ""}
+              aria-label="Botón S"
+              onPointerDown={() => {
+                if (isGameActive) pressControl("action3");
+              }}
+              onPointerUp={() => releaseControl("action3")}
+              onPointerLeave={() => releaseControl("action3")}
+              onPointerCancel={() => releaseControl("action3")}
+            >
+              S
+            </button>
+
+            <button
+              type="button"
+              className={activeControls.includes("action4") ? "is-pressed" : ""}
+              aria-label="Botón D"
+              onPointerDown={() => {
+                if (isGameActive) pressControl("action4");
+              }}
+              onPointerUp={() => releaseControl("action4")}
+              onPointerLeave={() => releaseControl("action4")}
+              onPointerCancel={() => releaseControl("action4")}
+            >
+              D
+            </button>
           </div>
         </div>
 
         <footer className="robco-console__utility">
           <div className="robco-console__system-buttons">
-            <button type="button">SELECT</button>
-            <button type="button" onClick={handleStart}>
+            <button
+              type="button"
+              className={activeControls.includes("select") ? "is-pressed" : ""}
+              onClick={handleBack}
+            >
+              SELECT
+            </button>
+
+            <button
+              type="button"
+              className={activeControls.includes("start") ? "is-pressed" : ""}
+              onClick={handleStart}
+            >
               START
             </button>
           </div>

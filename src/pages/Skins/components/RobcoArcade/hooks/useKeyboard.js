@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 
 const KEY_CONTROLS = {
@@ -41,84 +42,80 @@ export default function useKeyboard({
         return;
       }
 
-      if (
-        (event.key === "Enter" || event.key === " ") &&
-        target.closest?.("button")
-      ) {
-        return;
+      const control =
+        KEY_CONTROLS[event.key] ||
+        KEY_CONTROLS[event.key.toLowerCase()];
+
+      // Evita repetir la activación mientras se mantiene una tecla.
+      if (control && !event.repeat) {
+        event.preventDefault();
+        onControlDown?.(control);
       }
 
-      if (isGameActive) {
-        if (event.key === "Escape") {
-          event.preventDefault();
+      // SELECT
+      if (event.key === "Escape") {
+        event.preventDefault();
+
+        if (!event.repeat) {
+          onControlDown?.("select");
           onBack?.();
-          return;
-        }
-
-        const control =
-          KEY_CONTROLS[event.key] || KEY_CONTROLS[event.key.toLowerCase()];
-
-        if (control) {
-          event.preventDefault();
-          onControlDown?.(control);
-        }
-
-        if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-          event.preventDefault();
-          onControlDown?.("confirm");
         }
 
         return;
       }
 
-      switch (event.key) {
-        case "ArrowUp":
+      // START
+      if (event.key === "Enter" || event.key === " ") {
+        if (target.closest?.("button")) return;
+
+        event.preventDefault();
+
+        if (!event.repeat) {
+          onControlDown?.("start");
+          onStart?.();
+        }
+
+        return;
+      }
+
+      // Navegación del menú
+      if (!isGameActive) {
+        if (event.key === "ArrowUp") {
           event.preventDefault();
-          onMoveSelection(-1);
-          break;
+          onMoveSelection?.(-1);
+        }
 
-        case "ArrowDown":
+        if (event.key === "ArrowDown") {
           event.preventDefault();
-          onMoveSelection(1);
-          break;
-
-        case "Enter":
-        case " ":
-          if (event.repeat) return;
-          event.preventDefault();
-          onStart();
-          break;
-
-        case "Escape":
-          if (onBack) {
-            event.preventDefault();
-            onBack();
-          }
-          break;
-
-        default:
-          break;
+          onMoveSelection?.(1);
+        }
       }
     };
 
     const handleKeyUp = (event) => {
       const control =
-        KEY_CONTROLS[event.key] || KEY_CONTROLS[event.key.toLowerCase()];
+        KEY_CONTROLS[event.key] ||
+        KEY_CONTROLS[event.key.toLowerCase()];
 
       if (control) {
         onControlUp?.(control);
       }
 
       if (event.key === "Enter" || event.key === " ") {
-        onControlUp?.("confirm");
+        onControlUp?.("start");
+      }
+
+      if (event.key === "Escape") {
+        onControlUp?.("select");
       }
     };
 
     const handleBlur = () => {
-      if (onControlUp) {
-        Object.values(KEY_CONTROLS).forEach(onControlUp);
-        onControlUp("confirm");
-      }
+      if (!onControlUp) return;
+
+      Object.values(KEY_CONTROLS).forEach(onControlUp);
+      onControlUp("start");
+      onControlUp("select");
     };
 
     window.addEventListener("keydown", handleKeyDown);
