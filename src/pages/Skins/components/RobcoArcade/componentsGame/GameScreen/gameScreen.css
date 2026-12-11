@@ -8,9 +8,6 @@
   border: 5px solid #171b16;
   border-radius: 8px;
 
-  background:
-    radial-gradient(ellipse, #304b27, #101c12 85%);
-
   box-shadow:
     inset 0 0 20px #000,
     0 0 8px #000;
