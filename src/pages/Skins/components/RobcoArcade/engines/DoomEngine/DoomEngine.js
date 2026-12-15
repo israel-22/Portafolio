@@ -34,13 +34,10 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
   try {
     log("Cargando Chocolate Doom y su paquete de datos...");
 
-    const runtimeUrl = `${ASSET_BASE}chocolate-doom.js`;
+    const { default: createDoomModule } =
+      await import("./runtime/chocolate-doom.js");
 
-    const { default: createDoomModule } = await import(
-      /* @vite-ignore */ runtimeUrl
-    );
-
-    const moduleConfig = {
+    const doomModule = await createDoomModule({
       canvas,
       keyboardListeningElement: canvas,
       noInitialRun: true,
@@ -57,38 +54,48 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
         console.error("[ROBCO DOOM] Abort:", reason);
         onError?.(reason);
       },
+    });
 
-      preRun: [
-        () => {
-          const FS = moduleConfig.FS;
+    const FS = doomModule.FS;
 
-          if (!FS) {
-            throw new Error(
-              "El sistema de archivos de Emscripten no está disponible."
-            );
-          }
+    console.log(
+      "[DOOM MODULE]",
+      Object.keys(doomModule).filter((key) =>
+        /SDL|key|event|mainLoop/i.test(key),
+      ),
+    );
 
-          const ensureDirectory = (path) => {
-            try {
-              FS.mkdir(path);
-            } catch (error) {
-              if (error.code !== "EEXIST") {
-                throw error;
-              }
-            }
-          };
+    console.log("[DOOM SDL]", {
+      SDL: typeof doomModule.SDL,
+      SDL_PushEvent: typeof doomModule.SDL_PushEvent,
+      _SDL_PushEvent: typeof doomModule._SDL_PushEvent,
+      ccall: typeof doomModule.ccall,
+      cwrap: typeof doomModule.cwrap,
+    });
 
-          ensureDirectory("/savegames");
-          ensureDirectory("/config");
+    if (!FS) {
+      throw new Error(
+        "El sistema de archivos de Emscripten no está disponible.",
+      );
+    }
 
-          FS.writeFile("/config/default.cfg", MAIN_CONFIG);
-          FS.writeFile("/config/chocolate-doom.cfg", EXTRA_CONFIG);
-        },
-      ],
+    const ensureDirectory = (path) => {
+      try {
+        FS.mkdir(path);
+      } catch (error) {
+        if (error.code !== "EEXIST") {
+          throw error;
+        }
+      }
     };
 
-    const doomModule = await createDoomModule(moduleConfig);
+    ensureDirectory("/savegames");
+    ensureDirectory("/config");
 
+    FS.writeFile("/config/default.cfg", MAIN_CONFIG);
+    FS.writeFile("/config/chocolate-doom.cfg", EXTRA_CONFIG);
+
+    log("Configuración preparada.");
     log("Iniciando juego...");
 
     doomModule.callMain([

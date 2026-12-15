@@ -1,10 +1,9 @@
-
 export const ARCADE_GAMES = [
   {
     id: "doom",
     title: "DOOM",
     engine: "doom",
-    status: "coming-soon",
+    status: "available",
     description: "UAC MARS BASE // 1993",
   },
   {

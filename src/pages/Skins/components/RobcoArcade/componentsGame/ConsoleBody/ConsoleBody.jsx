@@ -75,12 +75,12 @@ export default function ConsoleBody() {
   const [isGameActive, setIsGameActive] = useState(false);
 
   const {
-  pressControl,
-  releaseControl,
-  releaseAllControls,
-  getPressedControls,
-  activeControls,
-} = useGameControls();
+    pressControl,
+    releaseControl,
+    releaseAllControls,
+    getPressedControls,
+    activeControls,
+  } = useGameControls();
 
   const [selectedGame, setSelectedGame] = useState("doom");
 
@@ -169,6 +169,7 @@ export default function ConsoleBody() {
             onStart={handleStart}
             isGameActive={isGameActive}
             getPressedControls={getPressedControls}
+            activeControls={activeControls}
           />
           <span className="robco-console__screen-label">NUKA DISPLAY</span>
         </div>

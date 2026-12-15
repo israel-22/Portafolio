@@ -1,6 +1,7 @@
 
 import "./gameScreen.css";
 import ArcadeMenu from "../ArcadeMenu/ArcadeMenu";
+import DoomCanvas from "../../engines/DoomCanvas.jsx";
 
 export default function GameScreen({
   selectedGame,
@@ -8,35 +9,28 @@ export default function GameScreen({
   onStart,
   isGameActive,
   getPressedControls,
+  activeControls,
 }) {
-
   return (
-  <div className="robco-console__screen">
-    {isGameActive ? (
-      <div className="robco-game-engine">
-        <p>ROBCO GAME SYSTEM</p>
-        <p>ENGINE INITIALIZING...</p>
-      </div>
-    ) : (
-      <ArcadeMenu
-        selectedGame={selectedGame}
-        onSelect={onSelect}
-        onStart={onStart}
-        isGameActive={isGameActive}
-        getPressedControls={getPressedControls}
-      />
-    )}
-  </div>
-);
- /* return (
     <div className="robco-console__screen">
-      <ArcadeMenu
-        selectedGame={selectedGame}
-        onSelect={onSelect}
-        onStart={onStart}
-        isGameActive={isGameActive}
-        getPressedControls={getPressedControls}
-      />
+      {isGameActive ? (
+        selectedGame === "doom" ? (
+          <DoomCanvas activeControls={activeControls} />
+        ) : (
+          <div className="robco-game-engine">
+            <p>ROBCO GAME SYSTEM</p>
+            <p>ENGINE NOT AVAILABLE</p>
+          </div>
+        )
+      ) : (
+        <ArcadeMenu
+          selectedGame={selectedGame}
+          onSelect={onSelect}
+          onStart={onStart}
+          isGameActive={isGameActive}
+          getPressedControls={getPressedControls}
+        />
+      )}
     </div>
-  );*/
+  );
 }
