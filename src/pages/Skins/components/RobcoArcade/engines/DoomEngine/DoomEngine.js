@@ -1,17 +1,24 @@
 const BASE_URL = import.meta.env.BASE_URL;
 const ASSET_BASE = `${BASE_URL}robco/doom/`;
 
+
 const MAIN_CONFIG = `
 fullscreen 0
 window_width 320
 window_height 200
 grabmouse 0
 use_mouse 1
+
+key_fire 17
+key_use 30
+key_speed 31
 `;
+
 
 const EXTRA_CONFIG = `
 smooth_pixel_scaling 0
 force_software_renderer 1
+key_nextweapon 32
 `;
 
 export async function startDoom({ canvas, onLog, onError } = {}) {
@@ -38,6 +45,8 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       await import("./runtime/chocolate-doom.js");
 
     const doomModule = await createDoomModule({
+
+      
       canvas,
       keyboardListeningElement: canvas,
       noInitialRun: true,
@@ -56,7 +65,23 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       },
     });
 
+    console.log("[DOOM EXPORTED FUNCTIONS]", {
+  ccall: typeof doomModule.ccall,
+  cwrap: typeof doomModule.cwrap,
+  callMain: typeof doomModule.callMain,
+  FS: typeof doomModule.FS,
+  getValue: typeof doomModule.getValue,
+  setValue: typeof doomModule.setValue,
+});
+
     const FS = doomModule.FS;
+
+    console.log(
+  "[DOOM ASM EXPORTS]",
+  Object.keys(doomModule.asm || {}).filter(
+    (key) => /SDL|key|event|main|doom|I_/i.test(key)
+  )
+);
 
     console.log(
       "[DOOM MODULE]",
@@ -65,6 +90,13 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       ),
     );
 
+    console.log(
+  "[DOOM C FUNCTIONS]",
+  Object.keys(doomModule).filter(
+    (key) => key.startsWith("_")
+  )
+);
+
     console.log("[DOOM SDL]", {
       SDL: typeof doomModule.SDL,
       SDL_PushEvent: typeof doomModule.SDL_PushEvent,
@@ -72,6 +104,15 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       ccall: typeof doomModule.ccall,
       cwrap: typeof doomModule.cwrap,
     });
+
+    console.log("[DOOM INTERNAL ACCESS]", {
+  dynCall: typeof doomModule.dynCall_iiii,
+  events: typeof doomModule.JSEvents,
+  wasmExports: typeof doomModule.wasmExports,
+  asm: typeof doomModule.asm,
+  HEAP32: typeof doomModule.HEAP32,
+  malloc: typeof doomModule._malloc,
+});
 
     if (!FS) {
       throw new Error(
@@ -109,6 +150,13 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       "-extraconfig",
       "/config/chocolate-doom.cfg",
     ]);
+
+    const configText = new TextDecoder().decode(
+  FS.readFile("/config/default.cfg")
+);
+
+console.log("[DOOM CONFIG SIZE]", configText.length);
+console.log("[DOOM CONFIG CONTENT]", configText.slice(0, 1200));
 
     canvas.focus();
 
