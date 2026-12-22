@@ -149,7 +149,8 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       "/config/default.cfg",
       "-extraconfig",
       "/config/chocolate-doom.cfg",
-    ]);
+    ])
+
 
     const configText = new TextDecoder().decode(
   FS.readFile("/config/default.cfg")

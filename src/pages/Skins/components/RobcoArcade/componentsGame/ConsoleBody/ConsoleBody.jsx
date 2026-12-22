@@ -74,12 +74,25 @@ export default function ConsoleBody() {
 
   const [isGameActive, setIsGameActive] = useState(false);
 
-  const {
+  {
+    /*const {
     pressControl,
     releaseControl,
     releaseAllControls,
     getPressedControls,
     activeControls,
+  } = useGameControls();*/
+  }
+
+  const {
+    pressKeyboardControl,
+    releaseKeyboardControl,
+    pressPointerControl,
+    releasePointerControl,
+    releaseAllControls,
+    getPressedControls,
+    activeControls,
+    pointerControls,
   } = useGameControls();
 
   const [selectedGame, setSelectedGame] = useState("doom");
@@ -123,15 +136,21 @@ export default function ConsoleBody() {
     onMoveSelection: moveGameSelection,
     onStart: handleStart,
     onBack: handleBack,
-    onControlDown: pressControl,
-    onControlUp: releaseControl,
+
+    onControlDown: pressKeyboardControl,
+    onControlUp: releaseKeyboardControl,
     isGameActive,
   });
+  {
+    /*onControlDown: pressControl,
+    onControlUp: releaseControl,*/
+  }
 
   return (
     <section
       className="robco-console robco-console--wasteland"
       style={displayVariables}
+      onContextMenu={(event) => event.preventDefault()}
     >
       {/* Antena espacial ornamental */}
       <div className="robco-console__antenna" aria-hidden="true">
@@ -170,6 +189,7 @@ export default function ConsoleBody() {
             isGameActive={isGameActive}
             getPressedControls={getPressedControls}
             activeControls={activeControls}
+            pointerControls={pointerControls}
           />
           <span className="robco-console__screen-label">NUKA DISPLAY</span>
         </div>
@@ -184,11 +204,11 @@ export default function ConsoleBody() {
                 if (!isGameActive) moveGameSelection(-1);
               }}
               onPointerDown={() => {
-                if (isGameActive) pressControl("up");
+                if (isGameActive) pressPointerControl("up");
               }}
-              onPointerUp={() => releaseControl("up")}
-              onPointerLeave={() => releaseControl("up")}
-              onPointerCancel={() => releaseControl("up")}
+              onPointerUp={() => releasePointerControl("up")}
+              onPointerLeave={() => releasePointerControl("up")}
+              onPointerCancel={() => releasePointerControl("up")}
             >
               ▲
             </button>
@@ -198,11 +218,11 @@ export default function ConsoleBody() {
               className={activeControls.includes("left") ? "is-pressed" : ""}
               aria-label="Izquierda"
               onPointerDown={() => {
-                if (isGameActive) pressControl("left");
+                if (isGameActive) pressPointerControl("left");
               }}
-              onPointerUp={() => releaseControl("left")}
-              onPointerLeave={() => releaseControl("left")}
-              onPointerCancel={() => releaseControl("left")}
+              onPointerUp={() => releasePointerControl("left")}
+              onPointerLeave={() => releasePointerControl("left")}
+              onPointerCancel={() => releasePointerControl("left")}
             >
               ◀
             </button>
@@ -212,11 +232,11 @@ export default function ConsoleBody() {
               className={activeControls.includes("right") ? "is-pressed" : ""}
               aria-label="Derecha"
               onPointerDown={() => {
-                if (isGameActive) pressControl("right");
+                if (isGameActive) pressPointerControl("right");
               }}
-              onPointerUp={() => releaseControl("right")}
-              onPointerLeave={() => releaseControl("right")}
-              onPointerCancel={() => releaseControl("right")}
+              onPointerUp={() => releasePointerControl("right")}
+              onPointerLeave={() => releasePointerControl("right")}
+              onPointerCancel={() => releasePointerControl("right")}
             >
               ▶
             </button>
@@ -229,11 +249,11 @@ export default function ConsoleBody() {
                 if (!isGameActive) moveGameSelection(1);
               }}
               onPointerDown={() => {
-                if (isGameActive) pressControl("down");
+                if (isGameActive) pressPointerControl("down");
               }}
-              onPointerUp={() => releaseControl("down")}
-              onPointerLeave={() => releaseControl("down")}
-              onPointerCancel={() => releaseControl("down")}
+              onPointerUp={() => releasePointerControl("down")}
+              onPointerLeave={() => releasePointerControl("down")}
+              onPointerCancel={() => releasePointerControl("down")}
             >
               ▼
             </button>
@@ -250,11 +270,11 @@ export default function ConsoleBody() {
                 if (!isGameActive) handleStart();
               }}
               onPointerDown={() => {
-                if (isGameActive) pressControl("action2");
+                if (isGameActive) pressPointerControl("action2");
               }}
-              onPointerUp={() => releaseControl("action2")}
-              onPointerLeave={() => releaseControl("action2")}
-              onPointerCancel={() => releaseControl("action2")}
+              onPointerUp={() => releasePointerControl("action2")}
+              onPointerLeave={() => releasePointerControl("action2")}
+              onPointerCancel={() => releasePointerControl("action2")}
             >
               A
             </button>
@@ -264,11 +284,11 @@ export default function ConsoleBody() {
               className={activeControls.includes("action1") ? "is-pressed" : ""}
               aria-label="Botón W"
               onPointerDown={() => {
-                if (isGameActive) pressControl("action1");
+                if (isGameActive) pressPointerControl("action1");
               }}
-              onPointerUp={() => releaseControl("action1")}
-              onPointerLeave={() => releaseControl("action1")}
-              onPointerCancel={() => releaseControl("action1")}
+              onPointerUp={() => releasePointerControl("action1")}
+              onPointerLeave={() => releasePointerControl("action1")}
+              onPointerCancel={() => releasePointerControl("action1")}
             >
               W
             </button>
@@ -278,11 +298,11 @@ export default function ConsoleBody() {
               className={activeControls.includes("action3") ? "is-pressed" : ""}
               aria-label="Botón S"
               onPointerDown={() => {
-                if (isGameActive) pressControl("action3");
+                if (isGameActive) pressPointerControl("action3");
               }}
-              onPointerUp={() => releaseControl("action3")}
-              onPointerLeave={() => releaseControl("action3")}
-              onPointerCancel={() => releaseControl("action3")}
+              onPointerUp={() => releasePointerControl("action3")}
+              onPointerLeave={() => releasePointerControl("action3")}
+              onPointerCancel={() => releasePointerControl("action3")}
             >
               S
             </button>
@@ -292,11 +312,11 @@ export default function ConsoleBody() {
               className={activeControls.includes("action4") ? "is-pressed" : ""}
               aria-label="Botón D"
               onPointerDown={() => {
-                if (isGameActive) pressControl("action4");
+                if (isGameActive) pressPointerControl("action4");
               }}
-              onPointerUp={() => releaseControl("action4")}
-              onPointerLeave={() => releaseControl("action4")}
-              onPointerCancel={() => releaseControl("action4")}
+              onPointerUp={() => releasePointerControl("action4")}
+              onPointerLeave={() => releasePointerControl("action4")}
+              onPointerCancel={() => releasePointerControl("action4")}
             >
               D
             </button>
@@ -316,7 +336,14 @@ export default function ConsoleBody() {
             <button
               type="button"
               className={activeControls.includes("start") ? "is-pressed" : ""}
-              onClick={handleStart}
+              onClick={() => {
+                if (!isGameActive) handleStart();
+              }}
+              onPointerDown={() => {
+                if (isGameActive) pressPointerControl("start");
+              }}
+              onPointerUp={() => releasePointerControl("start")}
+              onPointerCancel={() => releasePointerControl("start")}
             >
               START
             </button>

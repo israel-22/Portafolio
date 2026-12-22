@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { startDoom } from "./DoomEngine/DoomEngine.js";
 
@@ -14,7 +13,7 @@ export default function DoomCanvas() {
       try {
         setStatus("LOADING CHOCOLATE DOOM...");
 
-        await startDoom({
+        const doomModule = await startDoom({
           canvas: canvasRef.current,
 
           onLog: (message) => {
@@ -28,6 +27,12 @@ export default function DoomCanvas() {
               setError(String(reason));
             }
           },
+        });
+
+        console.log("[DOOM MODULE METHODS]", {
+          keys: Object.keys(doomModule),
+          asm: Object.keys(doomModule.asm || {}),
+          exports: Object.keys(doomModule.wasmExports || {}),
         });
       } catch (err) {
         if (!cancelled) {
@@ -55,17 +60,9 @@ export default function DoomCanvas() {
         aria-label="Pantalla de Chocolate Doom"
       />
 
-      {error && (
-        <p className="robco-doom-error">
-          DOOM ERROR: {error}
-        </p>
-      )}
+      {error && <p className="robco-doom-error">DOOM ERROR: {error}</p>}
 
-      {!error && (
-        <p className="robco-doom-status">
-          {status}
-        </p>
-      )}
+      {!error && <p className="robco-doom-status">{status}</p>}
     </div>
   );
 }

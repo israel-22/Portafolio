@@ -1216,3 +1216,16 @@ transform-origin: center 13px;
   outline: 2px solid var(--arcade-phosphor);
   outline-offset: 3px;
 }
+
+/* ROBCO ARCADE - Protección de controles táctiles */
+
+.robco-console__controls,
+.robco-console__controls *,
+.robco-console__system-buttons,
+.robco-console__system-buttons * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}

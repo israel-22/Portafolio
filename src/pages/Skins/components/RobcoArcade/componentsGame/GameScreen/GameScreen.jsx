@@ -9,13 +9,13 @@ export default function GameScreen({
   onStart,
   isGameActive,
   getPressedControls,
-  activeControls,
+  pointerControls,
 }) {
   return (
     <div className="robco-console__screen">
       {isGameActive ? (
         selectedGame === "doom" ? (
-          <DoomCanvas activeControls={activeControls} />
+          <DoomCanvas pointerControls={pointerControls} />
         ) : (
           <div className="robco-game-engine">
             <p>ROBCO GAME SYSTEM</p>
