@@ -1,6 +1,6 @@
+
 const BASE_URL = import.meta.env.BASE_URL;
 const ASSET_BASE = `${BASE_URL}robco/doom/`;
-
 
 const MAIN_CONFIG = `
 fullscreen 0
@@ -14,7 +14,6 @@ key_use 30
 key_speed 31
 `;
 
-
 const EXTRA_CONFIG = `
 smooth_pixel_scaling 0
 force_software_renderer 1
@@ -27,7 +26,7 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
   }
 
   if (canvas.dataset.doomStarted === "true") {
-    throw new Error("DOOM ya está iniciado.");
+    throw new Error();
   }
 
   canvas.dataset.doomStarted = "true";
@@ -35,18 +34,13 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
 
   const log = (message) => {
     onLog?.(message);
-    console.info("[ROBCO DOOM]", message);
   };
 
   try {
-    log("Cargando Chocolate Doom y su paquete de datos...");
-
     const { default: createDoomModule } =
       await import("./runtime/chocolate-doom.js");
 
     const doomModule = await createDoomModule({
-
-      
       canvas,
       keyboardListeningElement: canvas,
       noInitialRun: true,
@@ -65,58 +59,11 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       },
     });
 
-    console.log("[DOOM EXPORTED FUNCTIONS]", {
-  ccall: typeof doomModule.ccall,
-  cwrap: typeof doomModule.cwrap,
-  callMain: typeof doomModule.callMain,
-  FS: typeof doomModule.FS,
-  getValue: typeof doomModule.getValue,
-  setValue: typeof doomModule.setValue,
-});
-
     const FS = doomModule.FS;
-
-    console.log(
-  "[DOOM ASM EXPORTS]",
-  Object.keys(doomModule.asm || {}).filter(
-    (key) => /SDL|key|event|main|doom|I_/i.test(key)
-  )
-);
-
-    console.log(
-      "[DOOM MODULE]",
-      Object.keys(doomModule).filter((key) =>
-        /SDL|key|event|mainLoop/i.test(key),
-      ),
-    );
-
-    console.log(
-  "[DOOM C FUNCTIONS]",
-  Object.keys(doomModule).filter(
-    (key) => key.startsWith("_")
-  )
-);
-
-    console.log("[DOOM SDL]", {
-      SDL: typeof doomModule.SDL,
-      SDL_PushEvent: typeof doomModule.SDL_PushEvent,
-      _SDL_PushEvent: typeof doomModule._SDL_PushEvent,
-      ccall: typeof doomModule.ccall,
-      cwrap: typeof doomModule.cwrap,
-    });
-
-    console.log("[DOOM INTERNAL ACCESS]", {
-  dynCall: typeof doomModule.dynCall_iiii,
-  events: typeof doomModule.JSEvents,
-  wasmExports: typeof doomModule.wasmExports,
-  asm: typeof doomModule.asm,
-  HEAP32: typeof doomModule.HEAP32,
-  malloc: typeof doomModule._malloc,
-});
 
     if (!FS) {
       throw new Error(
-        "El sistema de archivos de Emscripten no está disponible.",
+        "El sistema de archivos de Emscripten no está disponible."
       );
     }
 
@@ -136,9 +83,6 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
     FS.writeFile("/config/default.cfg", MAIN_CONFIG);
     FS.writeFile("/config/chocolate-doom.cfg", EXTRA_CONFIG);
 
-    log("Configuración preparada.");
-    log("Iniciando juego...");
-
     doomModule.callMain([
       "-window",
       "-iwad",
@@ -149,19 +93,9 @@ export async function startDoom({ canvas, onLog, onError } = {}) {
       "/config/default.cfg",
       "-extraconfig",
       "/config/chocolate-doom.cfg",
-    ])
-
-
-    const configText = new TextDecoder().decode(
-  FS.readFile("/config/default.cfg")
-);
-
-console.log("[DOOM CONFIG SIZE]", configText.length);
-console.log("[DOOM CONFIG CONTENT]", configText.slice(0, 1200));
+    ]);
 
     canvas.focus();
-
-    log("Chocolate Doom iniciado.");
 
     return doomModule;
   } catch (error) {

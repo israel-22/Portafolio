@@ -12,7 +12,11 @@ export default function GameScreen({
   pointerControls,
 }) {
   return (
-    <div className="robco-console__screen">
+    <div
+  className={`robco-console__screen ${
+    isGameActive ? "robco-console__screen--game" : ""
+  }`}
+>
       {isGameActive ? (
         selectedGame === "doom" ? (
           <DoomCanvas pointerControls={pointerControls} />
